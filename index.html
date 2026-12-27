@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Sky Hop: Special Delivery</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='6' width='32' height='21' rx='3' fill='%23fff6e2'/><path d='M1 8l15 11L31 8' fill='none' stroke='%23d8383f' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+  <canvas id="game" aria-label="Sky Hop game"></canvas>
+
+  <div id="hud" hidden>
+    <div class="tag" id="hud-letters"><svg viewBox="0 0 24 17"><rect x="1" y="1" width="22" height="15" rx="1.5"/><path d="M1.5 2l10.500 8L22.500 2"/></svg><b>0</b><span>/ 0</span></div>
+    <div class="tag" id="hud-time">0:00</div>
+    <div class="tag" id="hud-parcels"></div>
+    <button id="pause-btn" aria-label="Pause">II</button>
+  </div>
+  <div id="tip" role="status"></div>
+  <div id="toast" role="status"></div>
+  <div id="bubble"><b></b><p></p></div>
+  <div id="flash"></div>
+  <div id="stick"><i></i></div><button id="jump-btn" aria-label="Jump">JUMP</button>
+
+  <main id="title" class="screen">
+    <div class="sheet">
+      <h1>Sky Hop</h1>
+      <p class="sub">Special Delivery</p>
+      <p class="intro">Last night's wind scattered the mail across the sky. Hop, glide and deliver.</p>
+      <div id="routes"></div>
+      <h2>Your courier</h2>
+      <div id="couriers"></div>
+      <p class="keys"><kbd>WASD</kbd> run <kbd>SPACE</kbd> jump, hold to glide <kbd>drag</kbd> look <kbd>P</kbd> pause <kbd>M</kbd> sound</p>
+    </div>
+  </main>
+
+  <div id="paused" class="screen dim" hidden><div class="card">
+    <h1>Paused</h1>
+    <button class="main" data-do="resume">Keep going</button>
+    <button data-do="restart">Restart route</button>
+    <button data-do="mute">Sound: on</button>
+    <button data-do="map">Back to the map</button>
+  </div></div>
+
+  <div id="results" class="screen" hidden><div class="card post">
+    <p class="sub" id="res-route"></p>
+    <h1>Delivered!</h1>
+    <div id="stamps"></div>
+    <p id="res-line"></p>
+    <p id="res-new"></p>
+    <button class="main" data-do="next">Next route</button>
+    <button data-do="restart">Fly it again</button>
+    <button data-do="map">Back to the map</button>
+  </div></div>
+
+  <div id="ending" class="screen" hidden><div class="card post">
+    <p class="sub">Sky Courier, First Class</p>
+    <h1>The End</h1>
+    <p id="end-line"></p>
+    <p class="small">Thanks for flying with the Skyport Crew.<br>Crew made in Toybox Closet and BROBOX. Props by NVIDIA, Kaedim, Allsides, Palatial, Physicl and friends (CC BY 4.0). Full list in CREDITS.md.</p>
+    <button class="main" data-do="map">Back to the map</button>
+  </div></div>
+
+  <div id="loading"><div class="plane"></div><p>Sorting the mail...</p></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
